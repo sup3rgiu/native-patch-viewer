@@ -1,0 +1,42 @@
+--- a/analysis/R/fit model.R
++++ b/analysis/R/fit model.R
+@@ -89,4 +89,6 @@ fit_model
+ fit_model <- function(data) {
+-  result <- lm(value ~ group, data = data)
++  filtered <- na.omit(data)
++  result <- lm(value ~ group, data = filtered)
++  print(summary(result))
+   result
+ }
+@@ -222,4 +224,4 @@ check_model
+ check_model <- function(model) {
+-  stopifnot(!is.null(model))
++  stopifnot(inherits(model, "lm"))
+   invisible(model)
+ }
+--- a/reporting/R/tables.R
++++ b/reporting/R/tables.R
+@@ -12,4 +12,4 @@ make_table
+ make_table <- function(data) {
+-  out <- table(data$group)
++  out <- table(data$group, useNA = "ifany")
+   as.data.frame(out)
+ }
+@@ -41,3 +41,4 @@ write_table
+ write_table <- function(out, path) {
++  dir.create(dirname(path), showWarnings = FALSE)
+   write.csv(out, path, row.names = FALSE)
+ }
+--- a/tests/testthat/test-fit.R
++++ b/tests/testthat/test-fit.R
+@@ -3,4 +3,4 @@ test fit
+ test_that("fit has the expected class", {
+-  model <- fit_model(example_data)
++  model <- fit_model(example_data_with_na)
+   expect_s3_class(model, "lm")
+ })
+@@ -30,3 +30,3 @@ test errors
+ test_that("invalid model raises an error", {
+-  expect_error(check_model(NULL))
++  expect_error(check_model(list()))
+ })

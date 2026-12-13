@@ -1,0 +1,11 @@
+--- R/present.py
++++ R/present.py
+@@ -2,2 +2,2 @@
+ def value():
+-    return 1
++    return 2
+--- R/missing.py
++++ R/missing.py
+@@ -18 +18 @@
+-label = "before"
++label = "after"

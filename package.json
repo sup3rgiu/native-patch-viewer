@@ -1,0 +1,139 @@
+{
+  "name": "native-patch-viewer",
+  "displayName": "Native Patch Viewer",
+  "description": "Review .diff and .patch files in VS Code's native Diff and Multi Diff Editors, with optional workspace context.",
+  "version": "1.0.1",
+  "publisher": "sup3rgiu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sup3rgiu/native-patch-viewer.git"
+  },
+  "homepage": "https://github.com/sup3rgiu/native-patch-viewer#readme",
+  "bugs": {
+    "url": "https://github.com/sup3rgiu/native-patch-viewer/issues"
+  },
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#111827",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.86.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "diff",
+    "patch",
+    "unified diff",
+    "multi diff",
+    "code review",
+    "patch viewer"
+  ],
+  "main": "./out/src/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onCommand:nativePatchViewer.open"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Standalone visualization is available. Workspace source lookup requires a workspace backed by the local or remote extension host filesystem."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "nativePatchViewer.open",
+        "title": "Open in Native Diff Editor",
+        "category": "Native Patch Viewer",
+        "icon": "$(diff-multiple)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "nativePatchViewer.open",
+          "when": "!explorerResourceIsFolder && resourceExtname =~ /^\\.(diff|patch)$/i && resourceScheme != native-patch-viewer",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "nativePatchViewer.open",
+          "when": "resourceExtname =~ /^\\.(diff|patch)$/i && resourceScheme != native-patch-viewer",
+          "group": "navigation"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "nativePatchViewer.open",
+          "when": "resourceExtname =~ /^\\.(diff|patch)$/i && resourceScheme != native-patch-viewer",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Native Patch Viewer",
+      "properties": {
+        "nativePatchViewer.mode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "standalone",
+            "workspace"
+          ],
+          "enumDescriptions": [
+            "Look for matching workspace files and use standalone reconstruction wherever a match is unavailable.",
+            "Reconstruct all files from the patch itself.",
+            "Look for matching workspace files and report when a file needs standalone reconstruction."
+          ],
+          "default": "auto",
+          "scope": "resource",
+          "description": "Controls how file context is obtained."
+        },
+        "nativePatchViewer.preserveLineNumbers": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Pad omitted unchanged ranges in standalone views to retain hunk line numbers when practical."
+        },
+        "nativePatchViewer.alwaysUseMultiDiff": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Use the native Multi Diff Editor for single-file patches too."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "lint": "eslint .",
+    "test": "npm run build && node --test out/test/unit",
+    "test:integration": "npm run build && node out/test/integration/run.js",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --readme-path README.marketplace.md"
+  },
+  "dependencies": {
+    "diff": "^9.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^18.19.0",
+    "@types/vscode": "1.86.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "eslint": "^9.39.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}

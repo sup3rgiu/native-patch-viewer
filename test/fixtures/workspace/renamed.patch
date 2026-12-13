@@ -1,0 +1,21 @@
+diff --git a/R/old.py b/R/new.py
+similarity index 88%
+rename from R/old.py
+rename to R/new.py
+--- a/R/old.py
++++ b/R/new.py
+@@ -1 +1 @@
+-print("old")
++print("new")
+diff --git a/R/gone.py b/R/gone.py
+deleted file mode 100644
+--- a/R/gone.py
++++ /dev/null
+@@ -1 +0,0 @@
+-print("deleted")
+diff --git a/R/created.py b/R/created.py
+new file mode 100644
+--- /dev/null
++++ b/R/created.py
+@@ -0,0 +1 @@
++print("added")

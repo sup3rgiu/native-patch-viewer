@@ -1,0 +1,6 @@
+--- R/present.py
++++ R/present.py
+@@ -2,2 +2,2 @@
+ def value():
+-    return 1
++    return 2

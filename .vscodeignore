@@ -1,0 +1,12 @@
+# Ship the desktop extension and its runtime dependency.
+**
+!package.json
+!README.marketplace.md
+!CHANGELOG.md
+!LICENSE
+!assets/icon.png
+!out/src/**/*.js
+!node_modules/diff/LICENSE
+!node_modules/diff/package.json
+!node_modules/diff/libcjs/package.json
+!node_modules/diff/libcjs/**/*.js
